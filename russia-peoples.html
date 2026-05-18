@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Россия — страна народов</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9882A;
+    --gold-light: #E8C06B;
+    --red: #9B2020;
+    --red-dark: #6B1010;
+    --cream: #FAF6EE;
+    --ink: #1C1009;
+    --ink-soft: #3D2B10;
+    --birch: #F0E8D0;
+    --teal: #1A5C5A;
+    --teal-light: #2E8C89;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(28,16,9,0.93);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4rem;
+    height: 64px;
+    border-bottom: 1px solid var(--gold);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: #D4C4A0;
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    background: var(--ink);
+    overflow: hidden;
+    padding: 6rem 2rem 4rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,136,42,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 20% 80%, rgba(155,32,32,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 80% 80%, rgba(26,92,90,0.15) 0%, transparent 60%);
+  }
+
+  /* Ornamental top pattern */
+  .hero-ornament-top {
+    position: absolute;
+    top: 64px; left: 0; right: 0;
+    height: 80px;
+    overflow: hidden;
+    opacity: 0.4;
+  }
+
+  .hero-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(201,136,42,0.4);
+    padding: 0.4rem 1.5rem;
+    border-radius: 2px;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--cream);
+    letter-spacing: -0.01em;
+    animation: fadeUp 1s 0.15s ease both;
+  }
+
+  .hero h1 span {
+    color: var(--gold-light);
+    display: block;
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    font-weight: 400;
+    font-style: italic;
+    margin-top: 0.3em;
+  }
+
+  .hero-divider {
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 2rem auto;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-subtitle {
+    font-size: 1.0rem;
+    color: #B8A888;
+    max-width: 560px;
+    line-height: 1.8;
+    font-weight: 300;
+    animation: fadeUp 1s 0.45s ease both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 4rem;
+    margin-top: 4rem;
+    animation: fadeUp 1s 0.6s ease both;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #7A6A50;
+    margin-top: 0.4rem;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: #7A6A50;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  /* ---- SECTION SHARED ---- */
+  section { position: relative; }
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+  .section-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .ornament-line {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .ornament-line::before, .ornament-line::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-light));
+  }
+  .ornament-line::after {
+    background: linear-gradient(90deg, var(--gold-light), transparent);
+  }
+  .ornament-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* ---- INTRO SECTION ---- */
+  .intro { background: var(--cream); }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .intro-body {
+    font-size: 1.0rem;
+    line-height: 1.9;
+    color: var(--ink-soft);
+    font-weight: 300;
+  }
+
+  .intro-quote {
+    border-left: 3px solid var(--gold);
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    background: var(--birch);
+    border-radius: 0 4px 4px 0;
+    position: relative;
+  }
+  .intro-quote::before {
+    content: '«';
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--gold-light);
+    position: absolute;
+    top: -0.5rem;
+    left: 0.8rem;
+    line-height: 1;
+    opacity: 0.5;
+  }
+  .intro-quote p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--ink);
+    padding-left: 1rem;
+    line-height: 1.7;
+  }
+
+  /* Values panel */
+  .values-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .value-card {
+    background: white;
+    border: 1px solid rgba(201,136,42,0.2);
+    border-radius: 4px;
+    padding: 1.5rem 1.75rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .value-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gold);
+    transform: scaleY(0);
+    transition: transform 0.3s;
+    transform-origin: bottom;
+  }
+  .value-card:hover { border-color: rgba(201,136,42,0.5); transform: translateX(4px); }
+  .value-card:hover::before { transform: scaleY(1); }
+  .value-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold-light);
+    opacity: 0.3;
+    position: absolute;
+    top: 0.8rem; right: 1.2rem;
+    line-height: 1;
+  }
+  .value-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+  }
+  .value-text {
+    font-size: 0.85rem;
+    color: #6B5A3A;
+    line-height: 1.6;
+  }
+
+  /* ---- PEOPLES SECTION ---- */
+  .peoples { background: var(--ink); }
+  .peoples .section-title { color: var(--cream); }
+  .peoples .section-tag { color: var(--gold); }
+
+  .peoples-intro {
+    color: #9A8A6A;
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 700px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .peoples-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .people-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,136,42,0.2);
+    border-radius: 4px;
+    padding: 2rem 1.75rem;
+    cursor: default;
+    transition: background 0.3s, border-color 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .people-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .people-card:hover { background: rgba(201,136,42,0.06); border-color: rgba(201,136,42,0.4); }
+  .people-card:hover::after { transform: scaleX(1); }
+
+  .people-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .people-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+  .people-region {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+  .people-desc {
+    font-size: 0.82rem;
+    color: #7A6A50;
+    line-height: 1.65;
+  }
+  .people-pop {
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    color: #5A4A30;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .people-pop::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 2px;
+    background: var(--gold);
+  }
+
+  /* ---- CULTURE SECTION ---- */
+  .culture { background: var(--birch); }
+
+  .culture-blocks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .culture-block {
+    position: relative;
+    padding: 2.5rem 2rem;
+    background: white;
+    border: 1px solid rgba(201,136,42,0.15);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .culture-block:hover { transform: translateY(-6px); }
+
+  .culture-block-bg {
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    opacity: 0.06;
+  }
+  .cb-red .culture-block-bg { background: var(--red); }
+  .cb-teal .culture-block-bg { background: var(--teal); }
+  .cb-gold .culture-block-bg { background: var(--gold); }
+
+  .culture-icon-wrap {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .cb-red .culture-icon-wrap { background: rgba(155,32,32,0.1); }
+  .cb-teal .culture-icon-wrap { background: rgba(26,92,90,0.1); }
+  .cb-gold .culture-icon-wrap { background: rgba(201,136,42,0.1); }
+
+  .culture-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    color: var(--ink);
+  }
+  .culture-block p {
+    font-size: 0.87rem;
+    color: #5A4A3A;
+    line-height: 1.75;
+  }
+
+  .culture-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+  }
+  .culture-tag {
+    font-size: 0.68rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .cb-red .culture-tag { background: rgba(155,32,32,0.08); color: var(--red); }
+  .cb-teal .culture-tag { background: rgba(26,92,90,0.08); color: var(--teal); }
+  .cb-gold .culture-tag { background: rgba(201,136,42,0.1); color: var(--gold); }
+
+  /* ---- UNITY SECTION ---- */
+  .unity { background: var(--cream); }
+
+  .unity-banner {
+    background: var(--ink);
+    border-radius: 6px;
+    padding: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 4rem;
+  }
+  .unity-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 0% 50%, rgba(155,32,32,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 100% 50%, rgba(26,92,90,0.2) 0%, transparent 60%);
+  }
+  .unity-banner-text { position: relative; max-width: 500px; }
+  .unity-banner-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+  .unity-banner-text p {
+    color: #9A8A6A;
+    font-size: 0.9rem;
+    line-height: 1.75;
+  }
+  .unity-banner-num {
+    position: relative;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .unity-banner-num .big {
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1;
+    display: block;
+    opacity: 0.9;
+  }
+  .unity-banner-num .label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #7A6A50;
+    margin-top: 0.3rem;
+  }
+
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .principle-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding: 1.75rem;
+    background: white;
+    border: 1px solid rgba(201,136,42,0.15);
+    border-radius: 4px;
+  }
+
+  .principle-marker {
+    width: 40px; height: 40px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .principle-text h4 {
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .principle-text p {
+    font-size: 0.84rem;
+    color: #6B5A3A;
+    line-height: 1.7;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--ink);
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(201,136,42,0.3);
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    font-style: italic;
+  }
+  .footer-info {
+    font-size: 0.75rem;
+    color: #5A4A30;
+    text-align: center;
+    line-height: 1.8;
+  }
+  .footer-motto {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #7A6A50;
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+  }
+
+  /* ---- Scrolling reveal ---- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; justify-content: center; }
+    .intro-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .culture-blocks { grid-template-columns: 1fr; }
+    .principles-grid { grid-template-columns: 1fr; }
+    .unity-banner { flex-direction: column; padding: 2.5rem; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Основы российской государственности</a>
+  <ul class="nav-links">
+    <li><a href="#intro">О проекте</a></li>
+    <li><a href="#peoples">Народы</a></li>
+    <li><a href="#culture">Культура</a></li>
+    <li><a href="#unity">Единство</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-tag">Основы российской государственности · Проект</div>
+
+  <h1>
+    Россия
+    <span>страна народов</span>
+  </h1>
+
+  <div class="hero-divider"></div>
+
+  <p class="hero-subtitle">
+    Многонациональная цивилизация, в которой на протяжении столетий складывалось единство через многообразие культур, языков и традиций.
+  </p>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">194</span>
+      <div class="stat-label">народа и этнической группы</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">277</span>
+      <div class="stat-label">языков и диалектов</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">85</span>
+      <div class="stat-label">субъектов федерации</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">1000+</span>
+      <div class="stat-label">лет государственности</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    листайте вниз
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro" id="intro">
+  <div class="section-inner">
+    <div class="section-tag">О проекте</div>
+    <h2 class="section-title reveal">Многонациональный народ<br>как основа государства</h2>
+    <div class="ornament-line reveal"><div class="ornament-diamond"></div></div>
+
+    <div class="intro-grid">
+      <div>
+        <p class="intro-body reveal">
+          Россия — уникальная цивилизация, где веками существуют бок о бок сотни народов, каждый из которых сохраняет свою самобытность, язык и культуру. Конституция Российской Федерации провозглашает многонациональный народ единственным источником власти в стране.
+        </p>
+
+        <div class="intro-quote reveal">
+          <p>Мы, многонациональный народ Российской Федерации, соединённые общей судьбой на своей земле...</p>
+        </div>
+
+        <p class="intro-body reveal" style="margin-top:1.5rem;">
+          Российское государство строилось не как империя, подавляющая народы, а как единое пространство, в котором каждый этнос находил защиту, возможность сохранять и развивать свою культуру. Именно это многообразие стало источником силы и устойчивости России на протяжении всей её истории.
+        </p>
+      </div>
+
+      <div class="values-panel">
+        <div class="value-card reveal">
+          <span class="value-num">01</span>
+          <div class="value-title">Единство в многообразии</div>
+          <p class="value-text">Сохранение уникальности каждого народа при сознании общей российской идентичности — ключевой принцип государственного строительства.</p>
+        </div>
+        <div class="value-card reveal">
+          <span class="value-num">02</span>
+          <div class="value-title">Равноправие языков</div>
+          <p class="value-text">Конституция гарантирует народам право на сохранение родного языка, создание условий для его изучения и развития.</p>
+        </div>
+        <div class="value-card reveal">
+          <span class="value-num">03</span>
+          <div class="value-title">Общая история</div>
+          <p class="value-text">Народы России вместе прошли через великие события — победы и испытания, которые сформировали общую память и идентичность.</p>
+        </div>
+        <div class="value-card reveal">
+          <span class="value-num">04</span>
+          <div class="value-title">Межкультурный диалог</div>
+          <p class="value-text">Взаимное обогащение культур, традиций и языков народов России создаёт неповторимое цивилизационное пространство.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PEOPLES -->
+<section class="peoples" id="peoples">
+  <div class="section-inner">
+    <div class="section-tag">Народы России</div>
+    <h2 class="section-title reveal">Многообразие этносов</h2>
+    <div class="ornament-line reveal" style="--gold-light: #C9882A;"><div class="ornament-diamond"></div></div>
+    <p class="peoples-intro reveal">
+      От Балтийского моря до Тихого океана, от Арктики до Кавказских гор — каждый регион России населён самобытными народами, хранящими уникальные традиции, языки и культуры, складывавшиеся тысячелетиями.
+    </p>
+
+    <div class="peoples-grid">
+      <div class="people-card reveal">
+        <span class="people-icon">🌾</span>
+        <div class="people-name">Русские</div>
+        <div class="people-region">Центральная Россия</div>
+        <p class="people-desc">Государствообразующий народ России, хранитель православной культуры, богатейшей литературы и народного творчества.</p>
+        <div class="people-pop">около 111 млн человек</div>
+      </div>
+      <div class="people-card reveal">
+        <span class="people-icon">🏔</span>
+        <div class="people-name">Татары</div>
+        <div class="people-region">Поволжье и Урал</div>
+        <p class="people-desc">Один из крупнейших народов России с богатой тюркской культурой, развитой письменностью и самобытной архитектурой.</p>
+        <div class="people-pop">около 5,3 млн человек</div>
+      </div>
+      <div class="people-card reveal">
+        <span class="people-icon">⛰️</span>
+        <div class="people-name">Чеченцы</div>
+        <div class="people-region">Северный Кавказ</div>
+        <p class="people-desc">Древний кавказский народ с уникальным нахским языком, сильными традициями горского гостеприимства и воинской чести.</p>
+        <div class="people-pop">около 1,5 млн человек</div>
+      </div>
+      <div class="people-card reveal">
+        <span class="people-icon">🌲</span>
+        <div class="people-name">Башкиры</div>
+        <div class="people-region">Урал и Поволжье</div>
+        <p class="people-desc">Народ с многовековой кочевой культурой, развитым эпосом «Урал-батыр» и традициями горного пчеловодства.</p>
+        <div class="people-pop">около 1,6 млн человек</div>
+      </div>
+      <div class="people-card reveal">
+        <span class="people-icon">🦌</span>
+        <div class="people-name">Якуты (Саха)</div>
+        <div class="people-region">Якутия · Дальний Восток</div>
+        <p class="people-desc">Северный народ с уникальным эпосом Олонхо (объект ЮНЕСКО), мастера резьбы по кости и знатоки арктической природы.</p>
+        <div class="people-pop">около 478 тыс. человек</div>
+      </div>
+      <div class="people-card reveal">
+        <span class="people-icon">🎭</span>
+        <div class="people-name">Буряты</div>
+        <div class="people-region">Забайкалье · Байкал</div>
+        <p class="people-desc">Монголоязычный народ, хранящий традиции буддизма, шаманства и степной культуры у берегов великого озера Байкал.</p>
+        <div class="people-pop">около 461 тыс. человек</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CULTURE -->
+<section class="culture" id="culture">
+  <div class="section-inner">
+    <div class="section-tag">Культурное многообразие</div>
+    <h2 class="section-title reveal">Три оси российской культуры</h2>
+    <div class="ornament-line reveal"><div class="ornament-diamond"></div></div>
+
+    <div class="culture-blocks">
+      <div class="culture-block cb-red reveal">
+        <div class="culture-block-bg"></div>
+        <div class="culture-icon-wrap">🎭</div>
+        <h3>Духовная культура</h3>
+        <p>Православие, ислам, буддизм и другие религии мирно уживаются в российском обществе, формируя уникальный духовный ландшафт страны. Религиозное многообразие — источник богатства, а не противоречий.</p>
+        <div class="culture-tags">
+          <span class="culture-tag">Православие</span>
+          <span class="culture-tag">Ислам</span>
+          <span class="culture-tag">Буддизм</span>
+          <span class="culture-tag">Иудаизм</span>
+        </div>
+      </div>
+
+      <div class="culture-block cb-teal reveal">
+        <div class="culture-block-bg"></div>
+        <div class="culture-icon-wrap">🎶</div>
+        <h3>Устное и музыкальное творчество</h3>
+        <p>Народный эпос, песни, сказки и легенды создавали единое культурное пространство задолго до появления письменности. Каждый народ вносил свой голос в общий хор российской цивилизации.</p>
+        <div class="culture-tags">
+          <span class="culture-tag">Эпос</span>
+          <span class="culture-tag">Фольклор</span>
+          <span class="culture-tag">Песни</span>
+        </div>
+      </div>
+
+      <div class="culture-block cb-gold reveal">
+        <div class="culture-block-bg"></div>
+        <div class="culture-icon-wrap">🏛</div>
+        <h3>Материальная культура</h3>
+        <p>Архитектура, ремёсла, кухня, национальный костюм — каждый народ создал свой уникальный материальный мир, обогатив общерусскую цивилизацию неповторимыми художественными традициями.</p>
+        <div class="culture-tags">
+          <span class="culture-tag">Ремёсла</span>
+          <span class="culture-tag">Архитектура</span>
+          <span class="culture-tag">Кулинария</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNITY -->
+<section class="unity" id="unity">
+  <div class="section-inner">
+    <div class="section-tag">Государственное единство</div>
+    <h2 class="section-title reveal">Единство, рождённое историей</h2>
+    <div class="ornament-line reveal"><div class="ornament-diamond"></div></div>
+
+    <div class="unity-banner reveal">
+      <div class="unity-banner-text">
+        <h2>«Народы России — одна семья»</h2>
+        <p>Российское государство строится на принципе равноправия всех народов, уважения к их самобытности, общей ответственности за судьбу страны. Это не лозунг — это исторически сложившаяся реальность.</p>
+      </div>
+      <div class="unity-banner-num">
+        <span class="big">194</span>
+        <div class="label">народа в одном государстве</div>
+      </div>
+    </div>
+
+    <div class="principles-grid">
+      <div class="principle-item reveal">
+        <div class="principle-marker">I</div>
+        <div class="principle-text">
+          <h4>Государственный суверенитет</h4>
+          <p>Многонациональный народ является единственным источником власти. Государство защищает интересы всех народов, проживающих на его территории.</p>
+        </div>
+      </div>
+      <div class="principle-item reveal">
+        <div class="principle-marker">II</div>
+        <div class="principle-text">
+          <h4>Равноправие народов</h4>
+          <p>Конституция гарантирует равенство прав независимо от национальности, языка, происхождения. Дискриминация по этническому признаку запрещена.</p>
+        </div>
+      </div>
+      <div class="principle-item reveal">
+        <div class="principle-marker">III</div>
+        <div class="principle-text">
+          <h4>Национально-культурная автономия</h4>
+          <p>Народы имеют право на самоопределение в культурной сфере, создание автономий, развитие образования на родном языке.</p>
+        </div>
+      </div>
+      <div class="principle-item reveal">
+        <div class="principle-marker">IV</div>
+        <div class="principle-text">
+          <h4>Общероссийская идентичность</h4>
+          <p>Над этническими различиями возвышается общая гражданская идентичность — «российский народ» как политическая нация, объединённая историей и будущим.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Россия — страна народов</div>
+  <div class="footer-info">
+    Учебный проект · Основы российской государственности<br>
+    Тема: Россия как многонациональное государство
+  </div>
+  <div class="footer-motto">Единство. Многообразие. Россия.</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
